@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GNOME extensions by Matheus Inácio</title>
+  <meta name="description" content="Small, fast GNOME Shell extensions with one-line installs.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <a class="topbar-brand" href="#top">
+      <span class="activities" aria-hidden="true"><i></i><i></i><i></i></span>
+      matheus-inacio <span class="brand-dim">extensions</span>
+    </a>
+    <time class="topbar-clock" id="clock"></time>
+    <nav class="topbar-nav">
+      <a href="#extensions">Extensions</a>
+      <a href="#how">How install works</a>
+      <a href="https://github.com/matheus-inacio" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1>GNOME extensions that each do one thing well</h1>
+      <p class="hero-sub">Small, fast tweaks for GNOME Shell, built for my own desktop and shared here. Install any of them with one command.</p>
+      <div class="dock" id="dock" aria-label="Jump to extension"></div>
+    </section>
+
+    <section id="extensions" class="extensions" aria-label="Extensions"></section>
+
+    <section id="how" class="how">
+      <div class="how-inner">
+        <h2>How install works</h2>
+        <div class="how-grid">
+          <div>
+            <h3>One command</h3>
+            <p>Each install command runs a short, readable <a href="install.sh">install.sh</a>. It downloads the latest release zip when a repo has one, otherwise the source from GitHub, copies it into <code>~/.local/share/gnome-shell/extensions</code> and enables it.</p>
+            <div class="cmd" data-cmd="all"></div>
+            <p class="muted">Installs everything at once. On Wayland, log out and back in afterwards so GNOME Shell picks the new extensions up.</p>
+          </div>
+          <div>
+            <h3>Prefer doing it by hand?</h3>
+            <ol>
+              <li>Download the zip from an extension above.</li>
+              <li>For release zips run <code>gnome-extensions install --force file.zip</code>.</li>
+              <li>For source zips, extract and rename the folder to the extension UUID inside <code>~/.local/share/gnome-shell/extensions</code>.</li>
+              <li>Log out and back in, then enable it in the Extensions app.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Made by <a href="https://github.com/matheus-inacio">Matheus Inácio</a>. All extensions are open source; issues and pull requests welcome on each repo.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
