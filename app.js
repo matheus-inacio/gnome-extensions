@@ -47,6 +47,33 @@
         <span class="muted">Pick a window colour</span>
       </div>`,
 
+    "alttab-list": () => {
+      const wins = [
+        ["Firefox", "GNOME Shell Docs", "#e66100"],
+        ["Text Editor", "README.md", "#26a269"],
+        ["Terminal", "~/workspace", "#2e3436"],
+        ["Files", "Downloads", "#3584e4"],
+      ];
+      return `
+      <div class="mock mock-alttab" data-mock="alttab">
+        ${bar("")}
+        <div class="at-backdrop">
+          ${wins.map(([a, , c], i) => `<div class="at-bgwin${i === 0 ? " on" : ""}" style="--c:${c}" data-i="${i}"><span>${esc(a)}</span></div>`).join("")}
+        </div>
+        <div class="at-list" role="listbox" aria-label="Open windows">
+          ${wins.map(([a, t, c], i) => `
+            <button type="button" class="at-row${i === 0 ? " on" : ""}" role="option" aria-selected="${i === 0}" data-i="${i}">
+              <i style="--c:${c}"></i>
+              <span class="at-app">${esc(a)}</span>
+              <span class="at-win">${esc(t)}</span>
+            </button>`).join("")}
+        </div>
+      </div>
+      <div class="at-controls">
+        <button type="button" class="at-next"><kbd>Alt</kbd><kbd>Tab</kbd><span>Next window</span></button>
+      </div>`;
+    },
+
     "launch-or-focus": () => {
       const apps = [["T", "Terminal", "#2e3436"], ["B", "Firefox", "#e66100"], ["E", "Files", "#3584e4"]];
       return `
@@ -83,6 +110,25 @@
       </div>
       <p class="muted mock-hint">Click a window to focus it</p>`;
     },
+
+    "rounded-windows-lite": () => `
+      <div class="mock mock-rwl" data-mock="rwl" style="--r:18px">
+        ${bar("")}
+        <div class="rwl-stage">
+          <div class="rwl-win rwl-back">
+            <div class="rwl-head"><span>Files</span><i></i></div>
+            <div class="rwl-body"><i></i><i></i></div>
+          </div>
+          <div class="rwl-win rwl-front">
+            <div class="rwl-head"><span>Text Editor</span><i></i></div>
+            <div class="rwl-body"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="rwl-seg" role="radiogroup" aria-label="Corner radius">
+        ${[[0, "Off"], [10, "Subtle"], [18, "Squircle"], [26, "Large"]]
+          .map(([r, label], i) => `<button type="button" role="radio" aria-checked="${i === 2}" data-r="${r}">${label}</button>`).join("")}
+      </div>`,
   };
 
   const visual = (e) => e.image
@@ -178,6 +224,34 @@
     tintMock.parentElement.querySelectorAll(".swatches button").forEach((b) => b.addEventListener("click", () => {
       b.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-checked", x === b));
       set(b.dataset.color);
+    }));
+  }
+
+  const alttab = $('[data-mock="alttab"]');
+  if (alttab) {
+    const rows = [...alttab.querySelectorAll(".at-row")];
+    const bgs = [...alttab.querySelectorAll(".at-bgwin")];
+    let idx = 0;
+    const select = (n) => {
+      idx = (n + rows.length) % rows.length;
+      rows.forEach((r, i) => {
+        const on = i === idx;
+        r.classList.toggle("on", on);
+        r.setAttribute("aria-selected", on);
+      });
+      bgs.forEach((w, i) => w.classList.toggle("on", i === idx));
+    };
+    rows.forEach((r, i) => r.addEventListener("click", () => select(i)));
+    const next = alttab.parentElement.querySelector(".at-next");
+    if (next) next.addEventListener("click", () => select(idx + 1));
+  }
+
+  const rwl = $('[data-mock="rwl"]');
+  if (rwl) {
+    const btns = [...rwl.parentElement.querySelectorAll(".rwl-seg button")];
+    btns.forEach((b) => b.addEventListener("click", () => {
+      btns.forEach((x) => x.setAttribute("aria-checked", x === b));
+      rwl.style.setProperty("--r", `${b.dataset.r}px`);
     }));
   }
 

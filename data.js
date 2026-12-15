@@ -44,7 +44,6 @@ window.EXTENSIONS = [
     branch: "main",
     shell: ["50", "51"],
     accent: "#3584e4",
-    image: "assets/alttab.jpeg",
     tagline: "Alt+Tab as a clean vertical list of windows.",
     description:
       "Replaces the GNOME Alt+Tab grid with a vertical list of icons and window titles, so you can read where you are going before you get there.",
@@ -114,7 +113,6 @@ window.EXTENSIONS = [
     branch: "main",
     shell: ["51"],
     accent: "#e5a50a",
-    image: "assets/rounded.png",
     tagline: "Soft, squircle-style corners on every window.",
     description:
       "An opinionated, lightweight take on rounded window corners for GNOME, using a squircle shape that matches the look of modern GNOME apps.",
