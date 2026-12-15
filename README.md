@@ -1,6 +1,6 @@
-# GNOME Extensions by Matheus Inácio
+# GNOME Extensions
 
-A static showcase and one-line installer for my personal GNOME Shell extensions, hosted on GitHub Pages.
+A static showcase and one-line installer for GNOME Shell extensions, hosted on GitHub Pages.
 
 ## What's included
 

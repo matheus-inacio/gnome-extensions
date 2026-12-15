@@ -73,7 +73,7 @@
       </div>`,
 
     toptitle: () => {
-      const apps = [["Text Editor", "notes.md", "#26a269"], ["Firefox", "GitHub · matheus-inacio", "#e66100"], ["Terminal", "~/Projects", "#2e3436"]];
+      const apps = [["Text Editor", "README.md", "#26a269"], ["Firefox", "GNOME Shell Docs", "#e66100"], ["Terminal", "~/workspace", "#2e3436"]];
       return `
       <div class="mock mock-tt" data-mock="tt">
         ${bar(`<span class="tt-title"><i style="--c:${apps[0][2]}"></i><b>${apps[0][0]}</b><span>${apps[0][1]}</span></span>`)}
