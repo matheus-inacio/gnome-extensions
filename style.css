@@ -317,6 +317,7 @@ kbd {
 @media (max-width: 520px) {
   .dock a { width: 92px; }
   .dock-icon { width: 48px; height: 48px; }
+  .mock-arch { aspect-ratio: auto; min-height: 272px; }
   .arch-menu { right: 10px; width: 78%; }
   .tt-title span { display: none; }
 }
