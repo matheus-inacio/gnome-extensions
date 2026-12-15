@@ -1,6 +1,6 @@
-# GNOME Extensions
+# Shell Tweaks for GNOME
 
-A static showcase and one-line installer for GNOME Shell extensions, hosted on GitHub Pages.
+A personal collection of independent, open-source GNOME Shell extensions with a one-line installer, hosted on GitHub Pages. Not affiliated with the GNOME Project.
 
 ## What's included
 
